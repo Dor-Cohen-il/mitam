@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מרכז תרגול · Exercise Hub</title>
+<style>
+:root{
+  --bg:#f3f0e8; --paper:#fffdf8; --ink:#1c1f24; --muted:#6b6457; --soft:#9a9384; --line:#e4ddcf;
+  --accent:#1e3a8a;
+  --alg:#0f766e; --stat:#7c3aed; --txt:#1e3a8a;
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Hebrew", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.en{direction:ltr;unicode-bidi:isolate;font-family:var(--sans)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{padding:44px 0 8px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(30px,4vw,42px)/1.15 var(--sans);margin:.3em 0 .15em;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0;max-width:62ch}
+
+/* ---------- topic nav ---------- */
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px}
+.tnav{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tnav:hover{border-color:color-mix(in srgb,var(--c) 45%,white);box-shadow:0 4px 14px rgba(28,31,36,.06);transform:translateY(-1px)}
+.tnav:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:color-mix(in srgb,var(--c) 11%,white);color:var(--c);font:700 18px/1 var(--serif)}
+.tnav .nm{display:block;font-weight:700;font-size:16px}
+.tnav .ennm{display:block;color:var(--soft);font-size:12.5px;letter-spacing:.02em}
+.tnav .cnt{margin-inline-start:auto;font:600 12.5px var(--sans);color:color-mix(in srgb,var(--c) 85%,black);background:color-mix(in srgb,var(--c) 9%,white);border-radius:999px;padding:2px 10px;white-space:nowrap}
+
+/* ---------- sections ---------- */
+section{padding:30px 0 6px;scroll-margin-top:12px}
+.sec-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid color-mix(in srgb,var(--c) 30%,var(--line));margin-bottom:16px}
+.sec-h h2{margin:0;font-size:22px;line-height:1.2}
+.sec-h h2 .en{font-weight:500;color:var(--soft);font-size:15px;margin-right:10px} /* the span is ltr, so its inline-start is the wrong side */
+.sec-h p{margin:2px 0 0;color:var(--muted);font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+
+/* ---------- cards ---------- */
+.card{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px 18px 14px;transition:box-shadow .15s,transform .15s,border-color .15s}
+.card:hover{box-shadow:0 6px 20px rgba(28,31,36,.08);transform:translateY(-2px)}
+.card:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.kind{align-self:flex-start;font:600 11.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 85%,black);background:color-mix(in srgb,var(--c) 9%,white);border-radius:999px;padding:5px 10px}
+.card h3{margin:0;font:700 19px/1.3 var(--serif)}
+.card h3.en{text-align:left}
+.card .desc{margin:0;color:var(--muted);font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.meta span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);background:#fff}
+.prog{margin-top:4px}
+.prog .bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+.prog .lbl{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--soft)}
+.go{font:700 14px var(--sans);color:var(--c);white-space:nowrap}
+.card:hover .go{text-decoration:underline}
+
+.empty{border:1.5px dashed color-mix(in srgb,var(--c) 30%,var(--line));border-radius:14px;padding:22px;text-align:center;color:var(--soft);background:color-mix(in srgb,var(--c) 3%,transparent)}
+.empty b{display:block;color:var(--muted);font-size:15px;margin-bottom:2px}
+
+footer{padding:36px 0 44px;color:var(--soft);font-size:13px}
+
+@media (max-width:760px){
+  .topics{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+  header{padding-top:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card,.tnav{transition:none}
+  .card:hover,.tnav:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Pashoshit · Exercise Hub</div>
+    <h1>מרכז תרגול</h1>
+    <p class="sub">כל דף תרגול עומד בפני עצמו. בחרו נושא ופתחו דף. ההתקדמות נשמרת בכל דף בנפרד, והיא מוצגת כאן כשהדפדפן מאפשר זאת.</p>
+    <nav class="topics" id="topics" aria-label="נושאים"></nav>
+  </header>
+
+  <main id="sections"></main>
+
+  <footer>דפים חדשים יתווספו לנושא שלהם בדף הזה.</footer>
+</div>
+
+<script>
+/* =====================================================================
+   HOW TO ADD A PAGE
+   Add one object to PAGES below. Paths are relative to this file.
+     topic    : 'algebra' | 'statistics' | 'texts'
+     title    : card title
+     titleEn  : true if the title is English (sets left-to-right)
+     kind     : short tag, e.g. 'Academic English Workout'
+     file     : relative path to the stand-alone page
+     desc     : one-line Hebrew description
+     meta     : list of short facts shown as small chips
+     progress : optional. For pages that save {ex:{id:{ok}}, qa:{n:{ok}}}
+                in localStorage (the Academic English Workout pages do):
+                { key, exercises, questions }
+   New Academic English Workout pages store progress under
+   'workout-' + their id.
+   ===================================================================== */
+const TOPICS = [
+  { id:'algebra',    he:'אלגברה',          en:'Algebra',         icon:'x²', color:'var(--alg)',
+    blurb:'משוואות, ביטויים אלגבריים ופונקציות.' },
+  { id:'statistics', he:'סטטיסטיקה',       en:'Statistics',      icon:'σ',  color:'var(--stat)',
+    blurb:'מדדי מרכז ופיזור, הסתברות והסקה סטטיסטית.' },
+  { id:'texts',      he:'טקסטים אקדמיים',  en:'Academic Texts',  icon:'Aa', color:'var(--txt)',
+    blurb:'קריאת מאמרים באנגלית: מבנה המשפט, מבנה הטיעון ושאלות הבנה.' }
+];
+
+const PAGES = [
+  {
+    topic:'texts',
+    title:'Recollection and Familiarity',
+    titleEn:true,
+    kind:'Academic English Workout',
+    file:'English/Academic English Workout - Recollection and Familiarity.html',
+    desc:'מאמר על זיכרון אצל חולי אמנזיה: תרגילי דקדוק וקריאה בתוך הטקסט, מפת טיעון ושאלות הבנה.',
+    meta:['107 תרגילים','12 שאלות','78 שורות'],
+    progress:{ key:'acadEng-yonelinas-v1', exercises:107, questions:12 }
+  }
+];
+
+/* ------------------------------------------------------------------ */
+const HUB_KEY = 'exercise-hub-v1';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const href = p => encodeURI(p);
+
+function store(){ try{ return JSON.parse(localStorage.getItem(HUB_KEY)) || {}; }catch(e){ return {}; } }
+function saveStore(s){ try{ localStorage.setItem(HUB_KEY, JSON.stringify(s)); }catch(e){} }
+
+function readProgress(p){
+  if(!p) return null;
+  let st;
+  try{ st = JSON.parse(localStorage.getItem(p.key)); }catch(e){ return null; }
+  if(!st || typeof st !== 'object') return null;
+  const ex = Object.values(st.ex || {}), qa = Object.values(st.qa || {});
+  if(!ex.length && !qa.length) return null;
+  return {
+    done: ex.length, ok: ex.filter(r => r && r.ok).length,
+    qDone: qa.length, qOk: qa.filter(r => r && r.ok).length
+  };
+}
+
+function ago(ts){
+  const d = Math.floor((Date.now() - ts) / 86400000);
+  if(d <= 0) return 'נפתח היום';
+  if(d === 1) return 'נפתח אתמול';
+  if(d < 30) return `נפתח לפני ${d} ימים`;
+  return 'נפתח ב-' + new Date(ts).toLocaleDateString('he-IL');
+}
+
+function card(pg, color){
+  const opened = store()[pg.file];
+  const pr = readProgress(pg.progress);
+  let progHTML = '';
+  if(pr && pg.progress){
+    const total = (pg.progress.exercises || 0) + (pg.progress.questions || 0);
+    const pct = total ? Math.round((pr.done + pr.qDone) / total * 100) : 0;
+    const parts = [];
+    if(pg.progress.exercises) parts.push(`תרגילים ${pr.done}/${pg.progress.exercises}`);
+    if(pg.progress.questions) parts.push(`שאלות ${pr.qDone}/${pg.progress.questions}`);
+    const right = pr.done + pr.qDone ? `${Math.round((pr.ok + pr.qOk) / (pr.done + pr.qDone) * 100)}% נכון` : '';
+    progHTML = `<div class="prog"><div class="bar"><i style="width:${Math.min(pct,100)}%"></i></div>
+      <div class="lbl"><span>${parts.join(' · ')}</span><span>${right}</span></div></div>`;
+  }
+  return `<a class="card" style="--c:${color}" href="${href(pg.file)}" data-file="${esc(pg.file)}">
+    <span class="kind en">${esc(pg.kind)}</span>
+    <h3${pg.titleEn ? ' class="en"' : ''}>${esc(pg.title)}</h3>
+    ${pg.desc ? `<p class="desc">${esc(pg.desc)}</p>` : ''}
+    ${pg.meta && pg.meta.length ? `<div class="meta">${pg.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
+    ${progHTML}
+    <div class="foot"><span>${opened ? ago(opened) : 'עוד לא נפתח'}</span><span class="go">פתיחה ←</span></div>
+  </a>`;
+}
+
+function render(){
+  document.getElementById('topics').innerHTML = TOPICS.map(t => {
+    const n = PAGES.filter(p => p.topic === t.id).length;
+    return `<a class="tnav" href="#${t.id}" style="--c:${t.color}">
+      <span class="ico en">${t.icon}</span>
+      <span><span class="nm">${t.he}</span><span class="ennm en">${t.en}</span></span>
+      <span class="cnt">${n ? (n === 1 ? 'דף אחד' : n + ' דפים') : 'בקרוב'}</span></a>`;
+  }).join('');
+
+  document.getElementById('sections').innerHTML = TOPICS.map(t => {
+    const pages = PAGES.filter(p => p.topic === t.id);
+    const body = pages.length
+      ? `<div class="grid">${pages.map(p => card(p, t.color)).join('')}</div>`
+      : `<div class="empty" style="--c:${t.color}"><b>עוד אין כאן דפים</b>דפי תרגול ב${t.he} יופיעו כאן כשייבנו.</div>`;
+    return `<section id="${t.id}" style="--c:${t.color}" aria-labelledby="h-${t.id}">
+      <div class="sec-h"><span class="ico en">${t.icon}</span>
+        <div><h2 id="h-${t.id}">${t.he}<span class="en">${t.en}</span></h2><p>${t.blurb}</p></div></div>
+      ${body}</section>`;
+  }).join('');
+}
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.card');
+  if(!a) return;
+  const s = store(); s[a.dataset.file] = Date.now(); saveStore(s);
+});
+/* refresh progress when coming back with the Back button */
+window.addEventListener('pageshow', render);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) render(); });
+render();
+</script>
+</body>
+</html>
