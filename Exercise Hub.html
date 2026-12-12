@@ -112,7 +112,7 @@ footer{padding:36px 0 44px;color:var(--soft);font-size:13px}
    ===================================================================== */
 const TOPICS = [
   { id:'algebra',    he:'אלגברה',          en:'Algebra',         icon:'x²', color:'var(--alg)',
-    blurb:'משוואות, ביטויים אלגבריים ופונקציות.' },
+    blurb:'האלגברה שהסטטיסטיקה צריכה: נוסחאות, קווים, אי-שוויונות, שורשים, אחוזים וסימון הסתברות, בסימון של המתא״ם ובלי מחשבון.' },
   { id:'statistics', he:'סטטיסטיקה',       en:'Statistics',      icon:'σ',  color:'var(--stat)',
     blurb:'מדדי מרכז ופיזור, הסתברות והסקה סטטיסטית.' },
   { id:'texts',      he:'טקסטים אקדמיים',  en:'Academic Texts',  icon:'Aa', color:'var(--txt)',
@@ -121,11 +121,65 @@ const TOPICS = [
 
 const PAGES = [
   {
+    topic:'algebra',
+    title:'משתנים, ביטויים והצבה',
+    kind:'אלגברה לסטטיסטיקה · 1',
+    file:'Algebra/אלגברה 1 - משתנים, ביטויים והצבה.html',
+    desc:'קריאת סימנים, הצבה בנוסחאות, סיגמה, והשאלה "מה יקרה אם": המקום של כל גודל בנוסחה קובע את ההשפעה שלו.',
+    meta:['57 תרגילים','10 שאלות בסגנון מתא״ם','7 מעבדות'],
+    progress:{ key:'alg-stat-1-v1', exercises:57, questions:10 }
+  },
+  {
+    topic:'algebra',
+    title:'משוואות ליניאריות וגרפים',
+    kind:'אלגברה לסטטיסטיקה · 2',
+    file:'Algebra/אלגברה 2 - משוואות ליניאריות וגרפים.html',
+    desc:'בידוד משתנה מנוסחה, שיפוע וחותך, קו הרגרסיה ושאריות, ציוני תקן ושינוי יחידות.',
+    meta:['59 תרגילים','10 שאלות בסגנון מתא״ם','6 מעבדות'],
+    progress:{ key:'alg-stat-2-v1', exercises:59, questions:10 }
+  },
+  {
+    topic:'algebra',
+    title:'אי-שוויונות וקטעים',
+    kind:'אלגברה לסטטיסטיקה · 3',
+    file:'Algebra/אלגברה 3 - אי-שוויונות וקטעים.html',
+    desc:'קטעים על ציר המספרים, ערך מוחלט, רווחי סמך ואזורי דחייה, והטווח המצומצם ביותר שמתקיים בוודאות.',
+    meta:['60 תרגילים','10 שאלות בסגנון מתא״ם','7 מעבדות'],
+    progress:{ key:'alg-stat-3-v1', exercises:60, questions:10 }
+  },
+  {
+    topic:'algebra',
+    title:'חזקות ושורשים',
+    kind:'אלגברה לסטטיסטיקה · 4',
+    file:'Algebra/אלגברה 4 - חזקות ושורשים.html',
+    desc:'ריבועים ושורשים בלי מחשבון, סדר פעולות, מסכום ריבועים לסטיית תקן, כפל בקבוע והשורש של n.',
+    meta:['57 תרגילים','10 שאלות בסגנון מתא״ם','6 מעבדות'],
+    progress:{ key:'alg-stat-4-v1', exercises:57, questions:10 }
+  },
+  {
+    topic:'algebra',
+    title:'פרופורציות, יחסים ואחוזים',
+    kind:'אלגברה לסטטיסטיקה · 5',
+    file:'Algebra/אלגברה 5 - פרופורציות, יחסים ואחוזים.html',
+    desc:'שברים ואחוזים, שכיחות יחסית ומצטברת, חלק של חלק ושיעור בסיס, סטטיסטים שהם יחס, ושונות מוסברת.',
+    meta:['61 תרגילים','10 שאלות בסגנון מתא״ם','6 מעבדות'],
+    progress:{ key:'alg-stat-5-v1', exercises:61, questions:10 }
+  },
+  {
+    topic:'algebra',
+    title:'פונקציות, קבוצות וסימון הסתברות',
+    kind:'אלגברה לסטטיסטיקה · 6',
+    file:'Algebra/אלגברה 6 - פונקציות, קבוצות וסימון הסתברות.html',
+    desc:'פונקציות וגרפים, גרף ממוצעים, צורת התפלגות והעקומה הנורמלית, המרה ליניארית, קבוצות, הסתברות מותנית ובדיקת השערות.',
+    meta:['55 תרגילים','10 שאלות בסגנון מתא״ם','6 מעבדות'],
+    progress:{ key:'alg-stat-6-v1', exercises:55, questions:10 }
+  },
+  {
     topic:'texts',
     title:'Recollection and Familiarity',
     titleEn:true,
     kind:'Academic English Workout',
-    file:'Academic English Workout - Recollection and Familiarity.html',
+    file:'English/Academic English Workout - Recollection and Familiarity.html',
     desc:'מאמר על זיכרון אצל חולי אמנזיה: תרגילי דקדוק וקריאה בתוך הטקסט, מפת טיעון ושאלות הבנה.',
     meta:['107 תרגילים','12 שאלות','78 שורות'],
     progress:{ key:'acadEng-yonelinas-v1', exercises:107, questions:12 }
@@ -176,7 +230,7 @@ function card(pg, color){
       <div class="lbl"><span>${parts.join(' · ')}</span><span>${right}</span></div></div>`;
   }
   return `<a class="card" style="--c:${color}" href="${href(pg.file)}" data-file="${esc(pg.file)}">
-    <span class="kind en">${esc(pg.kind)}</span>
+    <span class="kind${/[֐-׿]/.test(pg.kind) ? '' : ' en'}">${esc(pg.kind)}</span>
     <h3${pg.titleEn ? ' class="en"' : ''}>${esc(pg.title)}</h3>
     ${pg.desc ? `<p class="desc">${esc(pg.desc)}</p>` : ''}
     ${pg.meta && pg.meta.length ? `<div class="meta">${pg.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div>` : ''}
